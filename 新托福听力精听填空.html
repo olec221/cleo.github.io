@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新托福听力精听填空</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #667085;
+      --line: #d8dee8;
+      --paper: #f7f8fb;
+      --panel: #ffffff;
+      --accent: #226f68;
+      --accent-2: #9b5de5;
+      --good: #16794c;
+      --bad: #b42318;
+      --warn: #b76e00;
+      --soft-good: #e8f6ef;
+      --soft-bad: #fdecea;
+      --soft-accent: #e8f1f0;
+      --shadow: 0 18px 48px rgba(28, 39, 49, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f4f7fb 0%, #eef3f2 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .hero,
+    .audio-panel,
+    .practice,
+    .summary,
+    .answers {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(216, 222, 232, 0.92);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 26px 28px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 780px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .audio-panel {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    audio {
+      width: 100%;
+    }
+
+    .player-tools {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      min-height: 42px;
+      padding: 10px 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(34, 111, 104, 0.22);
+    }
+
+    button.secondary {
+      background: #edf3f2;
+      color: var(--accent);
+      border: 1px solid #cfe0de;
+    }
+
+    button.secondary:hover {
+      box-shadow: 0 8px 18px rgba(34, 111, 104, 0.10);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .practice {
+      padding: 24px 26px 28px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .toolbar h2,
+    .summary h2,
+    .answers h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .sentence {
+      margin: 0 0 18px;
+      padding: 16px 16px 14px;
+      border: 1px solid #e4e8ef;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .sentence-number {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: var(--soft-accent);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .sentence-text {
+      font-size: 18px;
+    }
+
+    .blank-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 2px 4px;
+      vertical-align: baseline;
+    }
+
+    .blank-wrap input {
+      width: min(280px, 52vw);
+      min-width: 140px;
+      height: 36px;
+      border: 0;
+      border-bottom: 2px solid #8293a7;
+      border-radius: 0;
+      background: #f8fafc;
+      color: var(--ink);
+      font: inherit;
+      padding: 3px 8px;
+      outline: none;
+    }
+
+    .blank-wrap input:focus {
+      border-color: var(--accent-2);
+      background: #fff;
+      box-shadow: 0 5px 12px rgba(155, 93, 229, 0.10);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 24px;
+      border-radius: 999px;
+      background: #eef2f6;
+      color: #475467;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .blank-wrap.correct input {
+      border-color: var(--good);
+      background: var(--soft-good);
+    }
+
+    .blank-wrap.wrong input {
+      border-color: var(--bad);
+      background: var(--soft-bad);
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.correct {
+      background: var(--soft-good);
+      color: var(--good);
+    }
+
+    .feedback.wrong {
+      background: var(--soft-bad);
+      color: var(--bad);
+    }
+
+    .side {
+      position: sticky;
+      top: 16px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .summary,
+    .answers {
+      padding: 20px;
+    }
+
+    .score {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .score div {
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--paper);
+      border: 1px solid #e4e8ef;
+    }
+
+    .score strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1.1;
+    }
+
+    .score span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .mistakes {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .mistakes button {
+      width: 100%;
+      min-height: auto;
+      padding: 8px 10px;
+      text-align: left;
+      background: #fff7ed;
+      color: var(--warn);
+      border: 1px solid #fed7aa;
+      font-weight: 700;
+    }
+
+    .answers {
+      max-height: 72vh;
+      overflow: auto;
+    }
+
+    details {
+      border: 1px solid #e4e8ef;
+      border-radius: 8px;
+      background: #fff;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .answer-meta {
+      margin: 8px 0 4px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .answer-meta strong {
+      color: var(--ink);
+    }
+
+    .example {
+      margin: 8px 0 0;
+      padding-left: 10px;
+      border-left: 3px solid #cfe0de;
+      color: #475467;
+      font-size: 14px;
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hidden-answer {
+      display: none;
+      color: var(--good);
+      font-weight: 800;
+    }
+
+    .submitted .hidden-answer {
+      display: inline;
+    }
+
+    @media (max-width: 920px) {
+      header,
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side {
+        position: static;
+      }
+
+      .answers {
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .app {
+        width: min(100% - 20px, 1180px);
+        padding-top: 16px;
+      }
+
+      .hero,
+      .audio-panel,
+      .practice,
+      .summary,
+      .answers {
+        padding: 18px;
+      }
+
+      .player-tools,
+      .score {
+        grid-template-columns: 1fr;
+      }
+
+      .sentence-text {
+        font-size: 16px;
+      }
+
+      .blank-wrap {
+        display: inline-grid;
+        grid-template-columns: auto 1fr;
+        width: 100%;
+        margin: 8px 0;
+      }
+
+      .blank-wrap input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <section class="hero">
+        <p class="eyebrow">TOEFL Listening Cloze Practice</p>
+        <h1>新托福听力精听填空</h1>
+        <p>材料：2026 年真题 01 学术讲座 1。挖空参考“听力全词库”和“托福完整语料库”中的 B1-B2 高频词，提交后会根据原文批改并显示词组解析。</p>
+      </section>
+
+      <section class="audio-panel" aria-label="音频播放区">
+        <audio id="audio" controls preload="metadata">
+          <source src="93674893269901887387.mp3" type="audio/mpeg">
+          当前浏览器不支持音频播放。
+        </audio>
+        <div class="player-tools">
+          <button class="secondary" type="button" id="back5">后退 5 秒</button>
+          <button class="secondary" type="button" id="playPause">播放 / 暂停</button>
+          <button class="secondary" type="button" id="forward5">前进 5 秒</button>
+        </div>
+      </section>
+    </header>
+
+    <div class="layout">
+      <section class="practice">
+        <div class="toolbar">
+          <h2>精听填空</h2>
+          <span id="progressText">共 23 空</span>
+        </div>
+        <div id="exercise" aria-live="polite"></div>
+        <div class="footer-actions">
+          <button type="button" id="submitBtn">提交批改</button>
+          <button class="secondary" type="button" id="showAnswersBtn">显示答案</button>
+          <button class="secondary" type="button" id="resetBtn">重新练习</button>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="summary">
+          <h2>批改结果</h2>
+          <div class="score">
+            <div>
+              <strong id="scoreValue">--</strong>
+              <span>正确率</span>
+            </div>
+            <div>
+              <strong id="correctValue">0/23</strong>
+              <span>正确数量</span>
+            </div>
+          </div>
+          <p id="resultNote">填写完成后点击提交，系统会忽略多余空格并按原文答案批改。</p>
+          <ul class="mistakes" id="mistakeList"></ul>
+        </section>
+
+        <section class="answers">
+          <h2>答案词解析</h2>
+          <div id="answerList"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const sentences = [
+      {
+        parts: [
+          "When launching a new business, ",
+          { id: "b1", answer: "entrepreneurs face countless decisions", hint: "3 words" },
+          ", from choosing a ",
+          { id: "b2", answer: "target market", hint: "2 words" },
+          " to deciding which features to include in their first product."
+        ]
+      },
+      {
+        parts: [
+          "These choices can be ",
+          { id: "b3", answer: "overwhelming", hint: "1 word" },
+          ", especially when resources are ",
+          { id: "b4", answer: "limited", hint: "1 word" },
+          " and time is short."
+        ]
+      },
+      {
+        parts: [
+          "To ",
+          { id: "b5", answer: "address these challenges", hint: "3 words" },
+          ", some startups ",
+          { id: "b6", answer: "adopt a strategy", hint: "3 words" },
+          " that emphasizes speed, experimentation, and customer feedback."
+        ]
+      },
+      {
+        parts: [
+          "This ",
+          { id: "b7", answer: "approach", hint: "1 word" },
+          ", known as the Lean Startup methodology, was popularized by Eric Ries and has gained traction in the tech world and beyond."
+        ]
+      },
+      {
+        parts: [
+          "One of its ",
+          { id: "b8", answer: "core practices", hint: "2 words" },
+          " is building a ",
+          { id: "b9", answer: "minimum viable product", hint: "3 words" },
+          ", or MVP."
+        ]
+      },
+      {
+        parts: [
+          "This is a ",
+          { id: "b10", answer: "basic version", hint: "2 words" },
+          " of a new product that can be released quickly to ",
+          { id: "b11", answer: "gather feedback", hint: "2 words" },
+          " from early users."
+        ]
+      },
+      {
+        parts: [
+          "The goal is to learn what works and what doesn't, so that ",
+          { id: "b12", answer: "future development", hint: "2 words" },
+          " is guided by ",
+          { id: "b13", answer: "actual user experience", hint: "3 words" },
+          " rather than assumptions."
+        ]
+      },
+      {
+        parts: [
+          "Another ",
+          { id: "b14", answer: "key principle", hint: "2 words" },
+          " is validated learning."
+        ]
+      },
+      {
+        parts: [
+          "Instead of doing ",
+          { id: "b15", answer: "traditional market research", hint: "3 words" },
+          " like surveys or ",
+          { id: "b16", answer: "focus groups", hint: "2 words" },
+          ", entrepreneurs test their ideas by putting the product out in the real world."
+        ]
+      },
+      {
+        parts: [
+          "This helps them figure out ",
+          { id: "b17", answer: "whether their product actually meets", hint: "4 words" },
+          " the needs of their customers."
+        ]
+      },
+      {
+        parts: [
+          "In all ",
+          { id: "b18", answer: "fairness", hint: "1 word" },
+          ", I should point out that this approach isn't perfect."
+        ]
+      },
+      {
+        parts: [
+          "Rapid iteration and ",
+          { id: "b19", answer: "constant feedback", hint: "2 words" },
+          " can sometimes lead to confusion or a ",
+          { id: "b20", answer: "lack of clear direction", hint: "4 words" },
+          "."
+        ]
+      },
+      {
+        parts: [
+          "And in the ",
+          { id: "b21", answer: "pursuit of efficiency", hint: "3 words" },
+          ", some teams may ",
+          { id: "b22", answer: "cut corners", hint: "2 words" },
+          ", which could affect product quality."
+        ]
+      },
+      {
+        parts: [
+          "Still, many entrepreneurs find the Lean Startup methodology helpful for ",
+          { id: "b23", answer: "navigating the uncertainties", hint: "3 words" },
+          " of launching a new business."
+        ]
+      }
+    ];
+
+    const explanations = {
+      b1: {
+        answer: "entrepreneurs face countless decisions",
+        vocab: "entrepreneur / countless",
+        pos: "n. / adj.",
+        cn: "企业家面对无数决策。",
+        en: "Entrepreneurs are people who start businesses; countless means too many to count.",
+        scene: "商业讲座中常用于描述创业者的角色、风险和选择压力。",
+        example: "Entrepreneurs often face countless decisions before a product reaches the market."
+      },
+      b2: {
+        answer: "target market",
+        vocab: "market",
+        pos: "n.",
+        cn: "目标市场。",
+        en: "The specific group of customers a product is designed for.",
+        scene: "商业、营销、产品定位类听力中高频出现。",
+        example: "A company should identify its target market before designing features."
+      },
+      b3: {
+        answer: "overwhelming",
+        vocab: "overwhelming",
+        pos: "adj.",
+        cn: "令人难以承受的，压倒性的。",
+        en: "So large or intense that it is difficult to deal with.",
+        scene: "常用来描述信息量、任务量、压力或情绪强度。",
+        example: "The number of choices can be overwhelming for new entrepreneurs."
+      },
+      b4: {
+        answer: "limited",
+        vocab: "limited",
+        pos: "adj.",
+        cn: "有限的，受限制的。",
+        en: "Restricted in amount, range, or scope.",
+        scene: "常见于资源、时间、资金、研究范围不足的语境。",
+        example: "Startups often work with limited resources."
+      },
+      b5: {
+        answer: "address these challenges",
+        vocab: "address",
+        pos: "v.",
+        cn: "应对这些挑战。",
+        en: "To deal with or respond to a problem.",
+        scene: "学术讲座中常用于提出解决问题的方法。",
+        example: "The professor introduced a model to address these challenges."
+      },
+      b6: {
+        answer: "adopt a strategy",
+        vocab: "adopt",
+        pos: "v.",
+        cn: "采用一种策略。",
+        en: "To choose and begin to use a method, plan, or policy.",
+        scene: "常用于公司、学校、机构采用新方法或新政策。",
+        example: "Some startups adopt a strategy based on quick experimentation."
+      },
+      b7: {
+        answer: "approach",
+        vocab: "approach",
+        pos: "n.",
+        cn: "方法，途径。",
+        en: "A way of dealing with a problem or task.",
+        scene: "托福讲座中常用于引入理论、研究方法或问题处理方式。",
+        example: "This approach emphasizes customer feedback."
+      },
+      b8: {
+        answer: "core practices",
+        vocab: "core",
+        pos: "adj.",
+        cn: "核心做法。",
+        en: "Main or most important practices.",
+        scene: "常见于理论框架、课程重点、方法论构成部分。",
+        example: "One core practice is testing ideas early."
+      },
+      b9: {
+        answer: "minimum viable product",
+        vocab: "minimum / viable",
+        pos: "adj. / adj.",
+        cn: "最小可行产品。",
+        en: "A basic product version that can be released and tested with users.",
+        scene: "创业、产品开发、技术商业化类讲座中常见。",
+        example: "A minimum viable product helps teams gather early feedback."
+      },
+      b10: {
+        answer: "basic version",
+        vocab: "version",
+        pos: "n.",
+        cn: "基础版本。",
+        en: "A particular form of something, usually one stage in development.",
+        scene: "常用于产品、软件、方案、文本不同版本的比较。",
+        example: "The first release was only a basic version."
+      },
+      b11: {
+        answer: "gather feedback",
+        vocab: "feedback",
+        pos: "n.",
+        cn: "收集反馈。",
+        en: "To collect responses or opinions about something.",
+        scene: "课程评价、产品测试、研究调查中高频出现。",
+        example: "The team released the product to gather feedback from early users."
+      },
+      b12: {
+        answer: "future development",
+        vocab: "future / development",
+        pos: "adj. / n.",
+        cn: "未来开发，后续发展。",
+        en: "Later improvement or growth of a product, idea, or system.",
+        scene: "常用于讨论下一阶段计划、产品迭代、研究延伸。",
+        example: "User comments guided future development."
+      },
+      b13: {
+        answer: "actual user experience",
+        vocab: "actual / user / experience",
+        pos: "adj. / n. / n.",
+        cn: "真实用户体验。",
+        en: "Real experience from people who use a product.",
+        scene: "产品测试、用户研究、商业决策类内容中常见。",
+        example: "The company based its decision on actual user experience."
+      },
+      b14: {
+        answer: "key principle",
+        vocab: "principle",
+        pos: "n.",
+        cn: "关键原则。",
+        en: "An important basic rule or idea.",
+        scene: "讲座中常用于列举理论、方法、制度的基础观点。",
+        example: "Validated learning is a key principle of the method."
+      },
+      b15: {
+        answer: "traditional market research",
+        vocab: "research / market",
+        pos: "n. / n.",
+        cn: "传统市场调研。",
+        en: "Conventional investigation of customers and markets.",
+        scene: "商业听力中常与 surveys、focus groups、customer needs 连用。",
+        example: "Traditional market research can be slower than direct testing."
+      },
+      b16: {
+        answer: "focus groups",
+        vocab: "focus",
+        pos: "n.",
+        cn: "焦点小组。",
+        en: "Small groups of people asked to discuss a product, idea, or issue.",
+        scene: "市场调研、社会科学研究、用户访谈语境常见。",
+        example: "The company used focus groups to understand customer preferences."
+      },
+      b17: {
+        answer: "whether their product actually meets",
+        vocab: "whether / actual",
+        pos: "conj. / adj.",
+        cn: "他们的产品是否真正满足。",
+        en: "Whether asks if something is true; actually emphasizes reality.",
+        scene: "常用于验证假设、判断结果是否达到需求。",
+        example: "Testing shows whether a product actually meets customer needs."
+      },
+      b18: {
+        answer: "fairness",
+        vocab: "fairness",
+        pos: "n.",
+        cn: "公平，公正；in all fairness 表示“说句公道话”。",
+        en: "Fair treatment or a fair judgment.",
+        scene: "常用于转折前承认另一面观点。",
+        example: "In all fairness, the approach is not perfect."
+      },
+      b19: {
+        answer: "constant feedback",
+        vocab: "constant / feedback",
+        pos: "adj. / n.",
+        cn: "持续反馈。",
+        en: "Feedback that happens repeatedly or continuously.",
+        scene: "产品迭代、教学评价、团队沟通中常见。",
+        example: "Constant feedback can improve a product quickly."
+      },
+      b20: {
+        answer: "lack of clear direction",
+        vocab: "lack / clear",
+        pos: "n. / adj.",
+        cn: "缺乏清晰方向。",
+        en: "Not having a clear plan or path.",
+        scene: "常用于解释项目、研究或组织失败的原因。",
+        example: "Too many changes may cause a lack of clear direction."
+      },
+      b21: {
+        answer: "pursuit of efficiency",
+        vocab: "pursuit / efficiency",
+        pos: "n. / n.",
+        cn: "对效率的追求。",
+        en: "The effort to become more efficient.",
+        scene: "商业、管理、技术优化类讲座中常见。",
+        example: "In the pursuit of efficiency, teams may simplify their process."
+      },
+      b22: {
+        answer: "cut corners",
+        vocab: "cut",
+        pos: "v.",
+        cn: "偷工减料，走捷径。",
+        en: "To do something too cheaply or quickly by ignoring quality.",
+        scene: "常用于警告效率过高可能损害质量。",
+        example: "If teams cut corners, product quality may suffer."
+      },
+      b23: {
+        answer: "navigating the uncertainties",
+        vocab: "navigate / uncertainty",
+        pos: "v. / n.",
+        cn: "应对不确定性。",
+        en: "To find a way through uncertain or difficult conditions.",
+        scene: "创业、研究、政策变化、职业规划中常见。",
+        example: "The method helps entrepreneurs navigate the uncertainties of starting a business."
+      }
+    };
+
+    const totalBlanks = Object.keys(explanations).length;
+    const exercise = document.getElementById("exercise");
+    const answerList = document.getElementById("answerList");
+    const mistakeList = document.getElementById("mistakeList");
+    const scoreValue = document.getElementById("scoreValue");
+    const correctValue = document.getElementById("correctValue");
+    const resultNote = document.getElementById("resultNote");
+    const audio = document.getElementById("audio");
+
+    function normalize(text) {
+      return text
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function renderExercise() {
+      exercise.innerHTML = "";
+      sentences.forEach((sentence, index) => {
+        const p = document.createElement("p");
+        p.className = "sentence";
+
+        const num = document.createElement("span");
+        num.className = "sentence-number";
+        num.textContent = index + 1;
+        p.appendChild(num);
+
+        const text = document.createElement("span");
+        text.className = "sentence-text";
+
+        sentence.parts.forEach((part) => {
+          if (typeof part === "string") {
+            text.append(document.createTextNode(part));
+          } else {
+            const wrap = document.createElement("span");
+            wrap.className = "blank-wrap";
+            wrap.dataset.id = part.id;
+
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = part.hint;
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.autocomplete = "off";
+            input.spellcheck = false;
+            input.dataset.id = part.id;
+            input.placeholder = "填写短语";
+            input.setAttribute("aria-label", `第 ${part.id.replace("b", "")} 空`);
+
+            const hidden = document.createElement("span");
+            hidden.className = "hidden-answer";
+            hidden.textContent = ` ${part.answer} `;
+
+            wrap.append(tag, input, hidden);
+            text.appendChild(wrap);
+          }
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.dataset.sentence = index + 1;
+
+        p.append(text, feedback);
+        exercise.appendChild(p);
+      });
+    }
+
+    function renderAnswers() {
+      answerList.innerHTML = "";
+      Object.entries(explanations).forEach(([id, item], index) => {
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = `${index + 1}. ${item.answer}`;
+
+        const meta = document.createElement("div");
+        meta.className = "answer-meta";
+        meta.innerHTML = `
+          <div><strong>核心词：</strong>${item.vocab}</div>
+          <div><strong>词性：</strong>${item.pos}</div>
+          <div><strong>中文：</strong>${item.cn}</div>
+          <div><strong>English：</strong>${item.en}</div>
+          <div><strong>高频场景：</strong>${item.scene}</div>
+        `;
+
+        const example = document.createElement("p");
+        example.className = "example";
+        example.textContent = `例句：${item.example}`;
+
+        details.append(summary, meta, example);
+        answerList.appendChild(details);
+      });
+    }
+
+    function grade() {
+      const inputs = [...document.querySelectorAll("input[data-id]")];
+      let correct = 0;
+      const mistakes = [];
+      const sentenceStates = new Map();
+
+      inputs.forEach((input) => {
+        const id = input.dataset.id;
+        const expected = explanations[id].answer;
+        const ok = normalize(input.value) === normalize(expected);
+        const wrap = input.closest(".blank-wrap");
+        wrap.classList.toggle("correct", ok);
+        wrap.classList.toggle("wrong", !ok);
+        if (ok) correct += 1;
+        if (!ok) mistakes.push({ id, expected, value: input.value || "未填写" });
+
+        const sentence = input.closest(".sentence");
+        const sentenceIndex = [...exercise.children].indexOf(sentence) + 1;
+        if (!sentenceStates.has(sentenceIndex)) sentenceStates.set(sentenceIndex, true);
+        if (!ok) sentenceStates.set(sentenceIndex, false);
+      });
+
+      [...document.querySelectorAll(".feedback")].forEach((box) => {
+        const sentenceIndex = Number(box.dataset.sentence);
+        const ok = sentenceStates.get(sentenceIndex);
+        box.className = `feedback show ${ok ? "correct" : "wrong"}`;
+        box.textContent = ok ? "本句全部正确。" : "本句有需要订正的空，请对照右侧解析。";
+      });
+
+      const percent = Math.round((correct / totalBlanks) * 100);
+      scoreValue.textContent = `${percent}%`;
+      correctValue.textContent = `${correct}/${totalBlanks}`;
+      resultNote.textContent = mistakes.length
+        ? `还有 ${mistakes.length} 空需要订正。点击下方条目可以跳转到对应输入框。`
+        : "全部正确，很漂亮。可以回放音频做跟读巩固。";
+
+      mistakeList.innerHTML = "";
+      mistakes.forEach((mistake) => {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = `${mistake.id.replace("b", "")}. 你的答案：${mistake.value}；正确：${mistake.expected}`;
+        button.addEventListener("click", () => {
+          const target = document.querySelector(`input[data-id="${mistake.id}"]`);
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.focus();
+        });
+        li.appendChild(button);
+        mistakeList.appendChild(li);
+      });
+
+      document.body.classList.add("submitted");
+    }
+
+    function resetPractice() {
+      document.querySelectorAll("input[data-id]").forEach((input) => {
+        input.value = "";
+        input.closest(".blank-wrap").classList.remove("correct", "wrong");
+      });
+      document.querySelectorAll(".feedback").forEach((box) => {
+        box.className = "feedback";
+        box.textContent = "";
+      });
+      scoreValue.textContent = "--";
+      correctValue.textContent = `0/${totalBlanks}`;
+      resultNote.textContent = "填写完成后点击提交，系统会忽略多余空格并按原文答案批改。";
+      mistakeList.innerHTML = "";
+      document.body.classList.remove("submitted");
+    }
+
+    document.getElementById("submitBtn").addEventListener("click", grade);
+    document.getElementById("resetBtn").addEventListener("click", resetPractice);
+    document.getElementById("showAnswersBtn").addEventListener("click", () => {
+      document.body.classList.toggle("submitted");
+    });
+
+    document.getElementById("playPause").addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    });
+
+    document.getElementById("back5").addEventListener("click", () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 5);
+    });
+
+    document.getElementById("forward5").addEventListener("click", () => {
+      audio.currentTime = Math.min(audio.duration || audio.currentTime + 5, audio.currentTime + 5);
+    });
+
+    document.getElementById("progressText").textContent = `共 ${totalBlanks} 空`;
+    renderExercise();
+    renderAnswers();
+  </script>
+</body>
+</html>
